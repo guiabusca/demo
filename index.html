@@ -180,6 +180,19 @@ main{min-height:calc(100vh - var(--header-h))}
 .pp-col{min-width:0;overflow:hidden;padding:2px}
 .pp-label{display:block;margin-bottom:6px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .pp-note{margin:0 0 12px;color:var(--muted);font-size:12px}
+.pv-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2);margin:0 0 10px}
+.pv-toggle button{border:0;background:none;padding:8px 16px;border-radius:999px;font:800 13px var(--body, inherit);color:var(--muted);cursor:pointer;min-height:36px}
+.pv-toggle button[aria-pressed=false]{background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+.pv-toggle button[aria-pressed=true]{background:var(--surface)!important;color:var(--ink)!important;box-shadow:var(--shadow-sm)!important}
+.pv-desk{grid-template-columns:minmax(0,1fr)!important}
+.pp-browser{border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.pb-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--surface-2)}
+.pb-bar i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.pb-bar span{margin-left:8px;flex:1;min-width:0;background:var(--surface);border-radius:999px;padding:3px 12px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-search{position:relative;padding:14px;max-width:680px}.pb-search .row-card{margin:0}
+.pb-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;padding:16px}
+.pb-body .pb-gal .mock-gal{height:210px}.pb-body .pb-info{padding:0;background:none;border:0;box-shadow:none}
+@media(max-width:560px){.pb-body{grid-template-columns:1fr}.pb-body .pb-gal .mock-gal{height:150px}}
 .mock{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;overflow:hidden}
 .mock-num{font-size:12px;color:var(--muted)}.mock-num .ico{width:15px;height:15px;color:#25d366;vertical-align:-3px}.mock-num b{color:var(--ink)}
 .mock-btns{flex-wrap:wrap}
@@ -1882,15 +1895,20 @@ function planPreviewHTML(id) {
   const tiles = Math.min(p.photos, 4);
   const total = regFotos.length || p.photos, nTiles = Math.min(total, tiles);
   const gal = `<div class="mock-gal">${Array.from({ length: nTiles }, (_, i) => regFotos[i] ? `<img class="${i === 0 ? 'big' : ''}" alt="Foto ${i + 1}" src="${regFotos[i].url}">` : `<span class="${i === 0 ? 'big' : ''}">${i === 0 ? icon('store') : ''}</span>`).join('')}${total > 4 ? `<em>+${total - 4}</em>` : ''}</div>`;
-  const mock = `<div class="mock">${gal}
-    <div class="mock-name">${esc(nome)}${f.selo ? `<span class="vcheck">${icon('check')}</span>` : ''}</div>
+  const mockInfo = `<div class="mock-name">${esc(nome)}${f.selo ? `<span class="vcheck">${icon('check')}</span>` : ''}</div>
     <div class="mock-sub">${esc(cat)} · Centro · Aberto agora</div>
     ${f.descricao ? '<div class="mock-lines"><i></i><i class="s"></i></div><div class="service-list"><span class="service"><span>Serviço 1</span></span><span class="service"><span>Serviço 2</span></span><span class="service"><span>Serviço 3</span></span></div>' : '<div class="mock-lines"><i class="s"></i></div>'}
     ${f.entrega ? `<div class="mock-pills"><span class="detail-pill pill-moto">${emo('delivery','xs')} Delivery</span><span class="detail-pill pill-free">${emo('entregagratis','xs')} Entrega grátis</span></div>` : ''}
-    ${f.whatsapp ? '' : `<div class="mock-num">${icon('whatsapp')} WhatsApp: <b>(19) 99999-0000</b></div>`}<div class="mock-btns">${f.whatsapp ? `<span class="ra ra-wa">${icon('whatsapp')}WhatsApp</span>` : ''}<span class="ra">${icon('phone')}Ligar</span>${f.site ? `<span class="ra">${icon('globe')}Site</span>` : ''}${(f.instagram || f.facebook) ? `<span class="mock-soc">${f.instagram ? `<b class="ig">${icon('instagram')}</b>` : ''}${f.facebook ? `<b class="fb">${icon('facebook')}</b>` : ''}</span>` : ''}</div>
-  </div>`;
+    ${f.whatsapp ? '' : `<div class="mock-num">${icon('whatsapp')} WhatsApp: <b>(19) 99999-0000</b></div>`}<div class="mock-btns">${f.whatsapp ? `<span class="ra ra-wa">${icon('whatsapp')}WhatsApp</span>` : ''}<span class="ra">${icon('phone')}Ligar</span>${f.site ? `<span class="ra">${icon('globe')}Site</span>` : ''}${(f.instagram || f.facebook) ? `<span class="mock-soc">${f.instagram ? `<b class="ig">${icon('instagram')}</b>` : ''}${f.facebook ? `<b class="fb">${icon('facebook')}</b>` : ''}</span>` : ''}</div>`;
+  const mock = `<div class="mock">${gal}${mockInfo}</div>`;
   const first = id === 'premium' || id === 'destaque' ? '<span class="pp-first">Aparece primeiro</span>' : '';
-  return `<div class="plan-preview"><div class="pp-col"><small class="pp-label">Assim aparece na busca</small><div class="pp-device"><i class="pp-notch"></i>${first}${row}</div></div><div class="pp-col"><small class="pp-label">Assim fica a ficha (${p.photos} ${p.photos === 1 ? 'foto' : 'fotos'})</small><div class="pp-device"><i class="pp-notch"></i>${mock}</div></div></div>
+  const dev = state.pvDevice === 'desktop' ? 'desktop' : 'celular';
+  const toggle = `<div class="pv-toggle" role="group" aria-label="Ver como fica em">${[['celular', 'Celular'], ['desktop', 'Computador']].map(([k, l]) => `<button type="button" data-pv="${k}" aria-pressed="${dev === k}">${l}</button>`).join('')}</div>`;
+  const slug = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sua-empresa';
+  const bar = (u) => `<div class="pb-bar"><i></i><i></i><i></i><span>${esc(u)}</span></div>`;
+  const celular = `<div class="plan-preview"><div class="pp-col"><small class="pp-label">Assim aparece na busca</small><div class="pp-device"><i class="pp-notch"></i>${first}${row}</div></div><div class="pp-col"><small class="pp-label">Assim fica a ficha (${p.photos} ${p.photos === 1 ? 'foto' : 'fotos'})</small><div class="pp-device"><i class="pp-notch"></i>${mock}</div></div></div>`;
+  const desktop = `<div class="plan-preview pv-desk"><div class="pp-col"><small class="pp-label">Assim aparece na busca</small><div class="pp-browser">${bar('guiabusca.com.br/busca')}<div class="pb-search">${first}${row}</div></div></div><div class="pp-col"><small class="pp-label">Assim fica a ficha (${p.photos} ${p.photos === 1 ? 'foto' : 'fotos'})</small><div class="pp-browser">${bar('guiabusca.com.br/empresa/' + slug)}<div class="pb-body"><div class="pb-gal">${gal}</div><div class="pb-info mock">${mockInfo}</div></div></div></div></div>`;
+  return `${toggle}${dev === 'desktop' ? desktop : celular}
   <p class="pp-note">${regFotos.length ? 'Prévia com as suas fotos, na ordem escolhida. ' : 'Imagem ilustrativa. '}As empresas ${id === 'premium' ? 'Premium' : id === 'destaque' ? 'Destaque' : ''}${(id === 'premium' || id === 'destaque') ? ' aparecem primeiro entre as abertas agora.' : 'são listadas por relevância e horário de funcionamento.'}</p>`;
 }
 
@@ -2476,6 +2494,10 @@ document.addEventListener('click', (event) => {
   }
 });
 
+document.addEventListener('click', (event) => {
+  const pv = event.target.closest('[data-pv]');
+  if (pv) { state.pvDevice = pv.dataset.pv; const w = $('#plan-preview-wrap'); if (w) w.innerHTML = planPreviewHTML(state.plano); return; }
+});
 document.addEventListener('click', (event) => {
   const y = event.target.closest('[data-yt]'); if (!y) return;
   const box = y.closest('.yt-box'); if (!box) return;
