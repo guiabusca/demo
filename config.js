@@ -270,7 +270,7 @@ export function precoPeriodo(planoId, meses = 1) {
 // Vitrine (site de demonstração).
 // video: link ou código do vídeo no YouTube ("" oculta a seção de vídeo) · videoRatio: "16/9" horizontal ou "9/16" vertical
 export const VITRINE = {
-  video: "",
-  videoRatio: "16/9",
+  video: "R0Jj_6E4qk0",
+  videoRatio: "9/16",
   lancamento: "01/01/2027"
 };
