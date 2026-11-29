@@ -33,7 +33,7 @@ export const BRAND = {
   segmento: "Cidade",                      // "Cidade", "Hotéis"... aparece no rodapé e nos textos de compartilhamento
   siteUrl: "https://guiabusca.github.io/guiabusca",     // troque pelo endereço real (usado em compartilhamento e Google)
   whatsapp: "",                            // PREENCHER: WhatsApp do próprio guia, só números com DDD (ex.: 5519999999999). Vazio = botão some
-  email: "",                               // PREENCHER: e-mail de contato do guia (aparece como alternativa ao WhatsApp para "Informar erro ou remover")
+  email: "guiabusca8@gmail.com",                            // PREENCHER: e-mail de contato do guia (aparece como alternativa ao WhatsApp para "Informar erro ou remover")
   whatsappMessage: "Olá! Vi sua empresa no Guia Busca e gostaria de mais informações.",
   adminLabel: "Central Guia Busca",
   operador: "",                            // PREENCHER: nome ou razão social de quem opera o guia (aparece na Política de Privacidade)
@@ -46,7 +46,7 @@ export const BRAND = {
 //                automaticamente o arquivo data/negocios.json como reserva.
 //   "estatico" = lê só data/negocios.json (0 leituras por visita; precisa publicar a lista depois de cada edição). Use quando
 //                passar de ~40.000 leituras/dia, ou seja, (visitas por dia x número de empresas) > 40.000.
-export const MODO_DADOS = "estatico";
+export const MODO_DADOS = "ao-vivo";
 
 // Metas do piloto (30 dias). Aparecem como barras de progresso na "Visão geral" do painel. Ajuste como quiser.
 export const PILOTO = {
@@ -58,7 +58,7 @@ export const PILOTO = {
 export const BUSCAS_POPULARES = ["Farmácia", "Marmita", "Salão", "Cachorro", "Festa", "Portão"];
 
 // true = mostra aviso "dados de demonstração" no rodapé. Coloque false quando trocar pelos dados reais.
-export const MODO_DEMO = true;
+export const MODO_DEMO = false;
 
 // Busca inteligente: cada grupo reúne palavras que significam a mesma coisa para o morador.
 // Quem digita qualquer uma encontra empresas que usem as outras. Sem acento e minúsculas.
@@ -266,11 +266,3 @@ export function precoPeriodo(planoId, meses = 1) {
   const total = Math.round(bruto * (1 - per.desconto / 100) * 100) / 100;
   return { meses: per.meses, label: per.label, desconto: per.desconto, total, economia: Math.round((bruto - total) * 100) / 100, mensal: total / per.meses, porDia: total / (per.meses * 30) };
 }
-
-// Vitrine (site de demonstração).
-// video: link ou código do vídeo no YouTube ("" oculta a seção de vídeo) · videoRatio: "16/9" horizontal ou "9/16" vertical
-export const VITRINE = {
-  video: "",
-  videoRatio: "16/9",
-  lancamento: "01/01/2027"
-};
