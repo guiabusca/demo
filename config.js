@@ -282,3 +282,7 @@ export const VITRINE = {
 // Reivindicação de perfis: true mostra o link "É o dono? Reivindique" nas fichas e a busca na página "Para empresas";
 // false esconde os dois (o link "Informar erro ou pedir remoção" continua, por causa da LGPD).
 export const REIVINDICACAO = true;
+
+// Botão "Para empresas" do guia principal: abre esta página de demonstração (vídeo, planos e cadastro) em outra aba.
+// Deixe "" para o botão abrir a página de cadastro do próprio guia. No demo este campo fica vazio.
+export const PARA_EMPRESAS_URL = "";
