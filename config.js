@@ -244,7 +244,11 @@ export const COLECOES = {
 };
 
 export const IMAGE_BASE = "images/";
-export const GITHUB = { user: "guiabusca", repo: "guiabusca", branch: "main", pasta: "images" };
+// Onde o painel publica as fotos. No GitHub Pages (usuario.github.io/repositorio) detecta sozinho o repositório
+// em que o site está rodando, assim o mesmo config.js serve para teste, demo e oficial sem gravar no repositório errado.
+const _gh = typeof location !== "undefined" && /\.github\.io$/.test(location.hostname)
+  ? { user: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] || "" } : null;
+export const GITHUB = { user: _gh?.user || "guiabusca", repo: _gh?.repo || "guiabusca", branch: "main", pasta: "images" };
 export const PRECOS = Object.fromEntries(Object.entries(PLANOS).map(([id, plano]) => [id, plano.price]));
 
 // ---------------------------------------------------------------------------
@@ -274,3 +278,7 @@ export const VITRINE = {
   videoRatio: "9/16",
   lancamento: "01/01/2027"
 };
+
+// Reivindicação de perfis: true mostra o link "É o dono? Reivindique" nas fichas e a busca na página "Para empresas";
+// false esconde os dois (o link "Informar erro ou pedir remoção" continua, por causa da LGPD).
+export const REIVINDICACAO = true;
